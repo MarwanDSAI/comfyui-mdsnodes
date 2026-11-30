@@ -13,7 +13,7 @@ Supports a `none` option that returns empty placeholder image and mask tensors w
   
 #### Resolution Hub
 Generates a blank `LATENT` batch from preset aspect-ratio dimensions along with scaled `CLIP_WIDTH` and `CLIP_HEIGHT` values.
-Aligns scaled CLIP dimensions to multiples of `8` using `clip_scale` and `batch_size`.
+Aligns scaled CLIP and `batch_size`.
 
   <img src="images/Node_Resolution Hub.png" alt="Resolution Hub" width="250">
 
