@@ -17,16 +17,6 @@ Aligns scaled CLIP and `batch_size`.
 
   <img src="images/Node_Resolution Hub.png" alt="Resolution Hub" width="250">
 
-#### Load Model Hub Pro
-One loader to rule them all. Unifies checkpoint and diffusion/UNET loading under a single model selector with `BaseModel` and `Anime` metadata tags.
-Accepts optional `clip`, `vae`, `add_positive`, and `add_negative` inputs and outputs an `RGTHREE_CONTEXT` bundle.
-
-#### Unload All Models
-Passes any input through while optionally unpatching LoRAs from `MODEL` and `CLIP` and unloading models from VRAM.
-
-#### Model Short Hash Extractor
-Computes and caches the 10-character Civitai AutoV2 SHA256 hash for a given checkpoint or diffusion model filename.
-
 ---
 
 ### Loaders Nodes
@@ -37,7 +27,17 @@ Loads a checkpoint (`MODEL`, `CLIP`, `VAE`) or diffusion or UNET model (`MODEL`)
 Appends a cached 10-character Civitai AutoV2 model hash to the output metadata string.
 
   <img src="images/Node_LoadCheckpointHubPro.png" alt="Load Checkpoint Hub Pro" width="250">
-  
+
+#### Load Model Hub Pro
+One loader to rule them all. Unifies checkpoint and diffusion/UNET loading under a single model selector with `BaseModel` and `Anime` metadata tags.
+Accepts optional `clip`, `vae`, `add_positive`, and `add_negative` inputs and outputs an `RGTHREE_CONTEXT` bundle.
+
+#### Unload All Models
+Passes any input through while optionally unpatching LoRAs from `MODEL` and `CLIP` and unloading models from VRAM.
+
+#### Model Short Hash Extractor
+Computes and caches the 10-character Civitai AutoV2 SHA256 hash for a given checkpoint or diffusion model filename.
+
 ---
 - **Top Upscale Models Selector (Auto-DL)** 
   Selects top upscale models (e.g., 4x-UltraSharp, 4xRealWebPhoto) and auto-downloads missing files when queued.
