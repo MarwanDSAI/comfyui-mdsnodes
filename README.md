@@ -1,4 +1,4 @@
-## ComfyUI-MDSNodes (V2.0.0)
+## ComfyUI-MDSNodes (V2.0.0) coming 
 A collection of utility, model selection, routing, context, string manipulation, and switch nodes for ComfyUI workflows.
 
 ---
