@@ -1,10 +1,13 @@
 ## ComfyUI-MDSNodes (V2.0.0)
 A collection of utility, model selection, routing, context, string manipulation, and switch nodes for ComfyUI workflows.
 
-## Nodes
+## Image
 
-- **Load Image (With Path)** 
-  Loads an image and outputs its decoded IMAGE, MASK, filename, full_path, and directory.
+### Load Image With Path
+Loads an image from the ComfyUI input directory and outputs its `IMAGE` tensor, inverted alpha `MASK`, and full `FILEPATH` string.
+Supports a `none` option that returns empty placeholder image and mask tensors with a blank path.
+  
+---
 
 - **Top Upscale Models Selector (Auto-DL)** 
   Selects top upscale models (e.g., 4x-UltraSharp, 4xRealWebPhoto) and auto-downloads missing files when queued.
