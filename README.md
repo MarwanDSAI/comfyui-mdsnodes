@@ -19,6 +19,16 @@ Aligns scaled CLIP and `batch_size`.
 
 ---
 
+### Loaders Nodes
+
+#### Load Checkpoint Hub Pro and Load Diffusion Model Hub Pro
+
+Loads a checkpoint (`MODEL`, `CLIP`, `VAE`) Or diffusion or UNET model (`MODEL`) and routes sampling parameters, prompts, and `metadata` in one node.
+Appends a cached 10-character Civitai AutoV2 model hash to the output metadata string.
+
+  <img src="images/Node_LoadCheckpointHubPro.png" alt="Central parameter hub" width="250">
+  
+---
 - **Top Upscale Models Selector (Auto-DL)** 
   Selects top upscale models (e.g., 4x-UltraSharp, 4xRealWebPhoto) and auto-downloads missing files when queued.
 
@@ -39,11 +49,7 @@ Aligns scaled CLIP and `batch_size`.
 
   <img src="images/Node_Central parameter hub.png" alt="Central parameter hub" width="250">
 
-- **Load Checkpoint Hub Pro and Load Diffusion Model Hub Pro**
-
-  Central parameter hub that loads a checkpoint/Diffusion Model and routes MODEL, CLIP, VAE, steps, refiner steps, CFG, sampler algorithm, scheduler curve, denoise values, positive/negative prompts, and metadata across workflows. Also, the model AutoV2 hash (used by Civitai) will be added to the metadata 
-
-  <img src="images/Node_LoadCheckpointHubPro.png" alt="Central parameter hub" width="250">
+- 
 
 ### **Text Conversion & Key-Value Lookup Nodes:**
   
