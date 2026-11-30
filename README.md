@@ -1,6 +1,5 @@
-## ComfyUI-MDSNodes
-
-These custom nodes were built to work with The Ultimate Model Tester Workflow [Civitai link](https://civitai.com/articles/33496/the-ultimate-model-tester-workflow). They may also be useful for your own workflows.
+## ComfyUI-MDSNodes (V2.0.0)
+A collection of utility, model selection, routing, context, string manipulation, and switch nodes for ComfyUI workflows.
 
 ## Nodes
 
