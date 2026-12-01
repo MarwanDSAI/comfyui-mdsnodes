@@ -136,11 +136,6 @@ These nodes allow you to dynamically toggle between two inputs (integers, single
 
 ---
 
-### UMTW Nodes
-- **UMTW Combo Custom Prompt Selector:** Loads numbered prompt options from `TPrompt.txt` and outputs the selected prompt string, 1-based index, and combo text for subgroup-safe routing.
-
----
-
 ## Requirements
 
 Requires `tqdm` (listed in `pyproject.toml` and `requirements.txt`) alongside standard ComfyUI dependencies.
