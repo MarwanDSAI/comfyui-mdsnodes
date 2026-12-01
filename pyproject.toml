@@ -1,18 +1,22 @@
 [project]
 name = "comfyui-mdsnodes"
+version = "2.0.1"
 description = "A collection of lightweight utility nodes for workflow automation and model routing."
-version = "1.8.0"
+authors = [{ name = "Marwan" }]
 readme = "README.md"
-license = { file = "LICENSE" }  
-classifiers = [
-    "Operating System :: OS Independent"
+license = { file = "LICENSE" }
+
+dependencies = [
+    "tqdm",
 ]
 
 [project.urls]
 Repository = "https://github.com/MarwanDSAI/comfyui-mdsnodes"
+Homepage = "https://github.com/MarwanDSAI/comfyui-mdsnodes"
 Documentation = "https://github.com/MarwanDSAI/comfyui-mdsnodes/blob/main/README.md"
 
 [tool.comfy]
 PublisherId = "marwandsai"
 DisplayName = "ComfyUI-MDSNodes"
 Icon = "https://raw.githubusercontent.com/MarwanDSAI/comfyui-mdsnodes/main/images/logo.svg"
+includes = ["nodes", "web", "*.json"]

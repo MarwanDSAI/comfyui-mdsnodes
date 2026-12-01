@@ -1,163 +1,241 @@
+# --------------------------------------------------#
 # ComfyUI-MDSNodes
-# ---------------------------------------------------
+# --------------------------------------------------#
 import logging
-version_code = [1, 8, 0]
-version_str = f"V{version_code[0]}.{version_code[1]}" + (f'.{version_code[2]}' if len(version_code) > 2 else '')
-logging.info(f"### Loading: ComfyUI-MDSNodes ({version_str})")
-# ---------------------------------------------------
-from .nodes.RatioCombobox import MarRatioCombobox                       # First Node
-from .nodes.UNetNameToCKPTName import MarUNetNameToCKPTName
-from .nodes.ControlNetSelect import MarControlNetSelect
-from .nodes.LoadImageWithPath import MarLoadImageWithPath               # Added v1.0.9 8/18/26
-from .nodes.SelectDiffusionModel import MarSelectDiffusionModel         # Added v1.0.9
-from .nodes.TopUpscaleModelsSelector import MarTopUpscaleModelsSelector # Added v1.0.9
-from .nodes.GenParamSelector import MarGenParamSelector                 # Added v1.0.9
-from .nodes.LoadCheckpointHubPro import MarLoadCheckpointHubPro         # Added v1.0.14 8/23/26; Updated v1.8.0 
-from .nodes.LoadDiffusionHubPro import MarLoadDiffusionHubPro           # Added v1.0.14; Updated v1.8.0
-from .nodes.MergeTwoStrings import MarMergeTwoStrings                   # Added v1.1.0 8/25/26 
-from .nodes.CStr import MarCStr                                         # Added v1.1.0
-# -------------------MetaData-----------------------       
-from .nodes.MetaData import MarMetaDataAppend                           # Added v1.3.0 8/26/26 
-from .nodes.MetaData import MarMetaDataRemove                           # Added v1.8.0
-from .nodes.MetaDataExtract import MarMetaDataExtract                   # Added v1.3.0
-from .nodes.MetaDataToJSON import MarMetaDataToJSON                     # Added v1.3.0
-from .nodes.UnloadAllModels import MarUnloadAllModels                   # Added v1.3.0
-from .nodes.UMTWComboCustomPromptSelector import MarUMTWComboCustomPromptSelector # Added v1.5.0 9/03/26 
-from .nodes.ModelShortHashExtractor import MarModelShortHashExtractor   # Added v1.6.0 9/03/26 
-from .nodes.MetaDataCheckKeyValue import MarMetaDataCheckKeyValue       # Added v1.7.0 9/07/26 
-from .nodes.IntSwitch import MarIntSwitch                               # Added v1.7.0  
-from .nodes.MetaDataAppendSwitch import MarMetaDataAppendSwitch         # Added v1.8.0 9/15/26 
-from .nodes.StrSwitch import MarStrSwitch                               # Added v1.8.0  
-from .nodes.StrMultilineSwitch import MarStrMultilineSwitch             # Added v1.8.0  
-from .nodes.Float2Switch import MarFloat2Switch                         # Added v1.8.0  
-from .nodes.IsEmpty import MarIsEmpty                                   # Added v1.8.0  
-from .nodes.SetGetValue import MarSetValue                              # Added v1.8.0  
-from .nodes.SetGetValue import MarGetValue                              # Added v1.8.0  
-from .nodes.EmptyVariables import MarEmptyVariables                     # Added v1.8.0  
-from .nodes.TextMultilineDual import MarTextMultilineDual               # Added v1.8.0  
-from .nodes.KeyValueSelector8 import MarKeyValueSelector8               # Added v1.8.0
-from .nodes.ModelSwitch import MarModelSwitch                           # Added v1.8.0    
-from .nodes.StrTrimFallback import MarStrTrimFallback                   # Added v1.8.0    
-# -------------String Replace------------------------
-from .nodes.StrReplace import MarStrReplaceMultiple                     # Added v1.8.0
-from .nodes.StrReplace import MarStrReplaceSingle                       # Added v1.8.0
-# -------------Variables-----------------------------
-from .nodes.Variables import MarInteger                                 # Added v1.8.0
-from .nodes.Variables import MarFloatNoDec                              # Added v1.8.0  
-from .nodes.Variables import MarFloatOneDec                             # Added v1.8.0  
-from .nodes.Variables import MarFloatTwoDec                             # Added v1.8.0
-from .nodes.Variables import MarGuideSize                               # Added v1.8.0
-from .nodes.Variables import MarDenoise                                 # Added v1.8.0
-from .nodes.Variables import MarFeather                                 # Added v1.8.0
-from .nodes.Variables import MarBBoxCropFactor                          # Added v1.8.0
+# --------------------------------------------------
 
-# -------------Math----------------------------------
-from .nodes.Math import MarRound                                        # Added v1.8.0     
-# ---------------------------------------------------
+version_code = [2, 0, 1]
+version_str = f"V{'.'.join(map(str, version_code))}"
+logging.info(f"### Loading: ComfyUI-MDSNodes ({version_str})")
+
+####################################################
+# -------------------Image--------------------------
+from .nodes.Image import MarLoadImageWithPath
+from .nodes.Image import MarResolutionHub
+# -------------------Loaders------------------------
+from .nodes.Loaders import MarLoadCheckpointHubPro
+from .nodes.Loaders import MarLoadDiffusionHubPro
+from .nodes.Loaders import MarLoadModelHubPro
+from .nodes.Loaders import MarUnloadAllModels
+from .nodes.Loaders import MarModelShortHashExtractor
+# -------------------Strings------------------------
+from .nodes.Strings import MarMergeTwoStrings
+from .nodes.Strings import MarCStr
+from .nodes.Strings import MarStrReplaceMultiple
+from .nodes.Strings import MarStrReplaceSingle
+from .nodes.Strings import MarTextMultilineDual
+from .nodes.Strings import MarKeyValueSelector8
+from .nodes.Strings import MarKeyValueSelector16
+from .nodes.Strings import MarStrSearchValueOutput
+from .nodes.Strings import MarStrTrimFallback
+# -------------------MetaData-----------------------
+from .nodes.MetaData import MarMetaDataAppend
+from .nodes.MetaData import MarMetaDataRemove
+from .nodes.MetaData import MarMetaDataExtract
+from .nodes.MetaData import MarMetaDataAppendSwitch
+from .nodes.MetaData import MarMetaDataToJSON
+from .nodes.MetaData import MarMetaDataCheckKeyValue
+from .nodes.MetaData import MarMetaDataExtractDetailerSettings
+# -------------------Switch------------------------
+from .nodes.Switch import MarIntSwitch
+from .nodes.Switch import MarStrSwitch
+from .nodes.Switch import MarStrMultilineSwitch
+from .nodes.Switch import MarFloat2Switch
+from .nodes.Switch import MarModelSwitch
+# -------------------Routing-----------------------
+from .nodes.Routing import MarSetValue
+from .nodes.Routing import MarGetValue
+from .nodes.Routing import MarContextLora
+from .nodes.Routing import MarContextMetadata
+from .nodes.Routing import MarContextUltra
+# ---------------Constants-------------------------
+from .nodes.Constants import MarInteger
+from .nodes.Constants import MarFloatNoDec
+from .nodes.Constants import MarFloatOneDec
+from .nodes.Constants import MarFloatTwoDec
+from .nodes.Constants import MarEmptyVariables
+from .nodes.Constants import MarGuideSize
+from .nodes.Constants import MarDenoise
+from .nodes.Constants import MarFeather
+from .nodes.Constants import MarBBoxCropFactor
+from .nodes.Constants import MarGenParamSelector
+from .nodes.Constants import MarRatioCombobox
+from .nodes.Constants import MarDetailerSettings
+# -------------Logic--------------------------------
+from .nodes.Logic import MarIsEmpty
+from .nodes.Logic import MarStrIsFound
+# -------------Math---------------------------------
+from .nodes.Math import MarRound
+# -------------Model--------------------------------
+from .nodes.Model import MarCLIPSelect
+from .nodes.Model import MarControlNetSelect
+from .nodes.Model import MarSelectDiffusionModel
+from .nodes.Model import MarTopUpscaleModelsSelector
+from .nodes.Model import MarLoraSelector
+from .nodes.Model import MarBBoxAndSAMModelSelector
+from .nodes.Model import MarEmbeddingSelector
+# -------------Debug--------------------------------
+from .nodes.Debug import MarShowAny
+from .nodes.Debug import MarShowAnyOneLine
+from .nodes.Debug import MarDebugAssertNotEmpty
+# -------------Misc---------------------------------
+from .nodes.Misc import MarUMTWComboCustomPromptSelector
+from .nodes.Misc import MarExtractFilenameFromPath
+####################################################
 # Map internal unique string IDs to Python classes
 NODE_CLASS_MAPPINGS = {
-    "MarUNetNameToCKPTName": MarUNetNameToCKPTName,
-    "MarControlNetSelect": MarControlNetSelect,
-    "MarRatioCombobox": MarRatioCombobox,
+    # -------------------Image--------------------------
     "MarLoadImageWithPath": MarLoadImageWithPath,
-    "MarSelectDiffusionModel": MarSelectDiffusionModel,
-    "MarTopUpscaleModelsSelector": MarTopUpscaleModelsSelector,
-    "MarGenParamSelector": MarGenParamSelector,
+    "MarResolutionHub": MarResolutionHub,
+    # -------------------Loaders------------------------
     "MarLoadCheckpointHubPro": MarLoadCheckpointHubPro,
     "MarLoadDiffusionHubPro": MarLoadDiffusionHubPro,
+    "MarLoadModelHubPro": MarLoadModelHubPro,
+    "MarUnloadAllModels": MarUnloadAllModels,
+    "MarModelShortHashExtractor": MarModelShortHashExtractor,
+    # -------------------Strings------------------------
     "MarMergeTwoStrings": MarMergeTwoStrings,
     "MarCStr": MarCStr,
-    #----MetaData--------------------------------------
+    "MarStrReplaceMultiple": MarStrReplaceMultiple,
+    "MarStrReplaceSingle": MarStrReplaceSingle,
+    "MarTextMultilineDual": MarTextMultilineDual,
+    "MarKeyValueSelector8": MarKeyValueSelector8,
+    "MarKeyValueSelector16": MarKeyValueSelector16,
+    "MarStrSearchValueOutput": MarStrSearchValueOutput,
+    "MarStrTrimFallback": MarStrTrimFallback,
+    # -------------------MetaData-----------------------
     "MarMetaDataAppend": MarMetaDataAppend,
     "MarMetaDataRemove": MarMetaDataRemove,
     "MarMetaDataExtract": MarMetaDataExtract,
-    "MarMetaDataToJSON": MarMetaDataToJSON,
-    # -------------------------------------------------
-    "MarUnloadAllModels": MarUnloadAllModels,
-    "MarUMTWComboCustomPromptSelector": MarUMTWComboCustomPromptSelector,
-    "MarModelShortHashExtractor": MarModelShortHashExtractor,
-    "MarMetaDataCheckKeyValue": MarMetaDataCheckKeyValue,
-    "MarIntSwitch": MarIntSwitch,
     "MarMetaDataAppendSwitch": MarMetaDataAppendSwitch,
+    "MarMetaDataToJSON": MarMetaDataToJSON,
+    "MarMetaDataCheckKeyValue": MarMetaDataCheckKeyValue,
+    "MarMetaDataExtractDetailerSettings": MarMetaDataExtractDetailerSettings,
+    # -------------------Switch------------------------
+    "MarIntSwitch": MarIntSwitch,
     "MarStrSwitch": MarStrSwitch,
     "MarStrMultilineSwitch": MarStrMultilineSwitch,
     "MarFloat2Switch": MarFloat2Switch,
-    "MarIsEmpty": MarIsEmpty,
+    "MarModelSwitch": MarModelSwitch,
+    # -------------------Routing-----------------------
     "MarSetValue": MarSetValue,
     "MarGetValue": MarGetValue,
-    "MarEmptyVariables": MarEmptyVariables,
-    "MarTextMultilineDual": MarTextMultilineDual,
-    "MarStrTrimFallback": MarStrTrimFallback,
-    # -------------String Replace-----------
-    "MarStrReplaceMultiple": MarStrReplaceMultiple,
-    "MarStrReplaceSingle": MarStrReplaceSingle,
-    # -------------Variables----------------
+    "MarContextLora": MarContextLora,
+    "MarContextMetadata": MarContextMetadata,
+    "MarContextUltra": MarContextUltra,
+    # ---------------Constants-------------------------
     "MarInteger": MarInteger,
     "MarFloatNoDec": MarFloatNoDec,
     "MarFloatOneDec": MarFloatOneDec,
     "MarFloatTwoDec": MarFloatTwoDec,
+    "MarEmptyVariables": MarEmptyVariables,
     "MarGuideSize": MarGuideSize,
     "MarDenoise": MarDenoise,
     "MarFeather": MarFeather,
     "MarBBoxCropFactor": MarBBoxCropFactor,
-    # --------------------------------------
+    "MarGenParamSelector": MarGenParamSelector,
+    "MarRatioCombobox": MarRatioCombobox,
+    "MarDetailerSettings": MarDetailerSettings,
+    # -------------Logic--------------------------------
+    "MarIsEmpty": MarIsEmpty,
+    "MarStrIsFound": MarStrIsFound,
+    # -------------Math---------------------------------
     "MarRound": MarRound,
-    "MarKeyValueSelector8": MarKeyValueSelector8,
-    "MarModelSwitch": MarModelSwitch,
-    
+    # -------------Model--------------------------------
+    "MarCLIPSelect": MarCLIPSelect,
+    "MarControlNetSelect": MarControlNetSelect,
+    "MarSelectDiffusionModel": MarSelectDiffusionModel,
+    "MarTopUpscaleModelsSelector": MarTopUpscaleModelsSelector,
+    "MarLoraSelector": MarLoraSelector,
+    "MarBBoxAndSAMModelSelector": MarBBoxAndSAMModelSelector,
+    "MarEmbeddingSelector": MarEmbeddingSelector,
+    # -------------Debug--------------------------------
+    "MarShowAny": MarShowAny,
+    "MarShowAnyOneLine": MarShowAnyOneLine,
+    "MarDebugAssertNotEmpty": MarDebugAssertNotEmpty,
+    # -------------Misc---------------------------------
+    "MarUMTWComboCustomPromptSelector": MarUMTWComboCustomPromptSelector,
+    "MarExtractFilenameFromPath": MarExtractFilenameFromPath,
 }
-# -----------------------------------------------------------
+####################################################
 # Map internal string IDs to the friendly titles shown on the canvas
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "MarUNetNameToCKPTName": "UNET To CKPT Converter",
-    "MarControlNetSelect": "ControlNet Select",
-    "MarRatioCombobox": "Ratio Combobox",
+    # -------------------Image--------------------------
     "MarLoadImageWithPath": "Load Image (With Path)",
-    "MarSelectDiffusionModel": "Select Diffusion Model",
-    "MarTopUpscaleModelsSelector": "Top Upscale Models Selector (Auto-DL)",
-    "MarGenParamSelector": "Generation Parameters Hub",
+    "MarResolutionHub": "Resolution Hub",
+    # -------------------Loaders------------------------
     "MarLoadCheckpointHubPro": "Load Checkpoint Hub Pro",
     "MarLoadDiffusionHubPro": "Load Diffusion Model Hub Pro",
+    "MarLoadModelHubPro": "Load Model Hub Pro",
+    "MarUnloadAllModels": "Unload All Models",
+    "MarModelShortHashExtractor": "Model Short Hash Extractor",
+    # -------------------Strings------------------------
     "MarMergeTwoStrings": "Merge Two Strings",
     "MarCStr": "Convert to String",
-    #----MetaData--------------------------------------
-    "MarMetaDataAppend": "Metadata Append",
+    "MarStrReplaceMultiple": "String Replace (Multiple)",
+    "MarStrReplaceSingle": "String Replace (Single)",
+    "MarTextMultilineDual": "Text (Multiline) Dual",
+    "MarKeyValueSelector8": "String Selector by Key (8 Strings)",
+    "MarKeyValueSelector16": "String Selector by Key (16 Strings)",
+    "MarStrSearchValueOutput": "String Search (Value Output)",
+    "MarStrTrimFallback": "String Trim Fallback",
+    # -------------------MetaData-----------------------
+    "MarMetaDataAppend": "MetaData Append",
     "MarMetaDataRemove": "MetaData Remove",
     "MarMetaDataExtract": "MetaData Extract",
-    "MarMetaDataToJSON": "MetaData Convert to EXTRA_METADATA",
-    "MarUnloadAllModels": "Unload All Models",
-    "MarUMTWComboCustomPromptSelector": "UMTW Custom Prompt Selector",
-    "MarModelShortHashExtractor": "Model Short Hash Extractor",
-    "MarMetaDataCheckKeyValue": "MetaData Check Key & Value",
-    "MarIntSwitch": "Integer Switch",
     "MarMetaDataAppendSwitch": "MetaData Append (Switch)",
+    "MarMetaDataToJSON": "MetaData Convert to EXTRA_METADATA",
+    "MarMetaDataCheckKeyValue": "MetaData Check Key & Value",
+    "MarMetaDataExtractDetailerSettings": "MetaData Extract Detailer Settings",
+    # -------------------Switch------------------------
+    "MarIntSwitch": "Integer Switch",
     "MarStrSwitch": "String Switch",
     "MarStrMultilineSwitch": "String Switch (Multiline)",
     "MarFloat2Switch": "Float Switch (2 decimal)",
-    "MarIsEmpty": "Is Empty",
+    "MarModelSwitch": "Model Switch",
+    # -------------------Routing-----------------------
     "MarSetValue": "Set Value (Global)",
     "MarGetValue": "Get Value (Global)",
-    "MarEmptyVariables": "Empty",
-    "MarTextMultilineDual": "Text (Multiline) Dual",
-    "MarStrTrimFallback": "String Trim Fallback",
-    # --------------------------------------
-    "MarStrReplaceMultiple": "String Replace (Multiple)",
-    "MarStrReplaceSingle": "String Replace",
+    "MarContextLora": "Context LoRAs",
+    "MarContextMetadata": "Context Metadata",
+    "MarContextUltra": "Context Ultra",
+    # ---------------Constants-------------------------
     "MarInteger": "Integer",
     "MarFloatNoDec": "Float (No Dec)",
     "MarFloatOneDec": "Float (1 Dec)",
     "MarFloatTwoDec": "Float (2 Dec)",
+    "MarEmptyVariables": "Empty",
     "MarGuideSize": "Guide Size",
     "MarDenoise": "Denoise",
     "MarFeather": "Feather Radius",
     "MarBBoxCropFactor": "BBox Crop Factor",
+    "MarGenParamSelector": "Generation Parameters Hub",
+    "MarRatioCombobox": "Ratio Combobox",
+    "MarDetailerSettings": "Detailer Settings",
+    # -------------Logic--------------------------------
+    "MarIsEmpty": "Is Empty",
+    "MarStrIsFound": "String Is Found",
+    # -------------Math---------------------------------
     "MarRound": "Round",
-    "MarKeyValueSelector8": "String Selector by Key (8 Strings)",
-    "MarModelSwitch": "Model Switch",  
+    # -------------Model--------------------------------
+    "MarCLIPSelect": "CLIP Select",
+    "MarControlNetSelect": "ControlNet Select",
+    "MarSelectDiffusionModel": "Select Diffusion Model",
+    "MarTopUpscaleModelsSelector": "Top Upscale Models Selector",
+    "MarLoraSelector": "LoRA Selector",
+    "MarBBoxAndSAMModelSelector": "BBox and SAM Model Selector",
+    "MarEmbeddingSelector": "Embedding Selector (Prompt Prefix)",
+    # -------------Debug--------------------------------
+    "MarShowAny": "Show Any / Debug",
+    "MarShowAnyOneLine": "Show Any / Debug (compact)",
+    "MarDebugAssertNotEmpty": "Debug Assert Not Empty",
+    # -------------Misc---------------------------------
+    "MarUMTWComboCustomPromptSelector": "UMTW Custom Prompt Selector",
+    "MarExtractFilenameFromPath": "Filepath Split",
 }
-# -----------------------------------------------------------
-# Points ComfyUI to frontend folder 
-# WEB_DIRECTORY = "./web"
-# -----------------------------------------------------------
+####################################################
+# Points ComfyUI to frontend folder to load JS extensions
+WEB_DIRECTORY = "./web"
+####################################################
 # Expose the mappings so ComfyUI can register the nodes upon server startup
-__all__ = ['NODE_CLASS_MAPPINGS', 'NODE_DISPLAY_NAME_MAPPINGS']
+__all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "WEB_DIRECTORY"]
