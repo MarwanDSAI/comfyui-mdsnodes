@@ -85,8 +85,7 @@ Trims the primary string (string_a). If it is empty after trimming, it outputs t
   - **Detailer Settings**: Provides reusable detailer parameters (denoise, guide_size, feather, bbox_crop_factor, metadata, Model-specific Setting, +/- Prompt) for FaceDetailer and inpainting workflows.  
   - **BBox and SAM Model Selector**: Select a BBOX detector model (Ultralytics) and a SAM model from installed model folders, and output both as combo-compatible sockets (for UltralyticsDetectorProvider and SAMLoader) and clean STRING model names.
 
-  <img src="images/Node_Detailer Settings.png" alt="Detailer Settings" width="250">
-  <img src="images/Node_BBox and SAM Model Selector.png" alt="BBox and SAM Model Selector" width="250">  
+  <img src="images/Node_Detailer Settings.png" alt="Detailer Settings" width="250">   <img src="images/Node_BBox and SAM Model Selector.png" alt="BBox and SAM Model Selector" width="250">  
 
 ---
 - **Top Upscale Models Selector (Auto-DL)** 
