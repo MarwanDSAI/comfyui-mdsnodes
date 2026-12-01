@@ -26,34 +26,18 @@ Accepts optional `clip`, `vae`, `add_positive`, and `add_negative` inputs and ou
   
 ---
 ### Text Nodes:
+- **Merge Two Strings:** Merges two strings with an optional delimiter if both strings are not empty. Handles None or missing inputs as an empty string.    
+- **Convert to String:** Converts any incoming data type safely into a standard string.
+- **String Replace (Multiple) / String Replace:** Performs up to 1 or 8 sequential search and replace operations on a main text string.
+- **Text (Multiline) Dual:** Provides two independent multiline text boxes and outputs both strings.
+- **String Selector by Key (8 Strings/16 Strings):** Look up a Key and return a value from up to 8 or 16 key/value slots.
+- **String Search (Value Output):** Searches an input string for a specific word. Outputs the specified value if found; otherwise, outputs an empty string.
+- **String Trim Fallback:** Trims the primary string (string_a). If it is empty after trimming, it outputs the trimmed fallback string (fallback_b). Otherwise, it outputs the trimmed primary string.
 
-#### Merge Two Strings: 
-Merges two strings with an optional delimiter if both strings are not empty. Handles None or missing inputs as an empty string.    
+    <img src="images/Node_MarStrReplaceMultiple.png" alt="String Replace (Multiple)" width="250">   <img src="images/Node_MarKeyValueSelector8.png" alt="String Selector by Key (8 Strings)" width="250">
 
-#### Convert to String:   
-Converts any incoming data type safely into a standard string.
-
-#### String Replace (Multiple) / String Replace:
-Performs up to 1 or 8 sequential search and replace operations on a main text string.
-
-  <img src="images/Node_MarStrReplaceMultiple.png" alt="String Replace (Multiple)" width="250">
-
-#### Text (Multiline) Dual:
-Provides two independent multiline text boxes and outputs both strings.
-
-#### String Selector by Key (8 Strings/16 Strings):
-Look up a Key and return a value from up to 8 or 16 key/value slots.
-  
-  <img src="images/Node_MarKeyValueSelector8.png" alt="String Selector by Key (8 Strings)" width="250">
-
-#### String Search (Value Output):
-Searches an input string for a specific word. Outputs the specified value if found; otherwise, outputs an empty string.
-
-  <img src="images/Node_String Search (Value Output).png" alt="String Search (Value Output)" width="250">
-
-#### String Trim Fallback:
-Trims the primary string (string_a). If it is empty after trimming, it outputs the trimmed fallback string (fallback_b). Otherwise, it outputs the trimmed primary string.
-  
+    <img src="images/Node_String Search (Value Output).png" alt="String Search (Value Output)" width="250">
+    
 ---
 ### MetaData Nodes:
   Metadata is a string formatted to hold multiple keys and values with structure as follows: Key1 [Value1]; Key2 [Value2]; Key3 [Value3];...
