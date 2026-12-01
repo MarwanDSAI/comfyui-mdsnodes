@@ -131,6 +131,7 @@ Outputs both the rounded `FLOAT` and a formatted `STRING` (normalizing `-0.0` to
 - **Embedding Selector (Prompt Prefix):** Prepends a formatted `embedding:<name>` or `(embedding:<name>:<weight>)` tag to an input prompt.Passes the original prompt through unchanged when disabled, set to `None`, or given zero weight.
 
   <img src="images/Node_CLIP Select.png" alt="CLIP Select" width="250"> <img src="images/Node_ControlNet Select.png" alt="ControlNet Select" width="250">
+  
   <img src="images/Node_LoRA Selector.png" alt="LoRA Selector" width="250"> <img src="images/Node_Embedding Selector (Prompt Prefix).png" alt="Embedding Selector (Prompt Prefix)" width="250">  
 ---
   
