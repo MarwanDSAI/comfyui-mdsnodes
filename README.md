@@ -89,16 +89,24 @@ These nodes allow you to dynamically toggle between two inputs (strings, multili
 ---
 
 ### Context Nodes:
-- **Context LoRA**: Merges and unpacks three LoRA names and their model/CLIP strengths within an `RGTHREE_CONTEXT` dictionary.
-Exposes individual output pins alongside the combined `CONTEXT` pipe.
+- **Context LoRA**: Merges and unpacks three LoRA names and their model/CLIP strengths within an `RGTHREE_CONTEXT` dictionary.Exposes individual output pins alongside the combined `CONTEXT` pipe.
 - **Context Metadata**: Reads the `metadata` string from an `RGTHREE_CONTEXT` bundle
 - **Context Ultra**: Merges and routes models, conditioning, latents, images, sampling settings, denoise, prompts, masks, ControlNet, and metadata. Preserves existing `RGTHREE_CONTEXT` fields while overriding any values provided on connected inputs.
   <img src="images/Node_Context LoRA.png" alt="Context LoRA" width="200">  <img src="images/Node_Context Ultra.png" alt="Context Ultra" width="100">  
 
 ---
-
-
-
+### Context Nodes:
+- **Integer**
+- **Float (0 Decimals)/Float (1 Decimal)/Float (2 Decimals):** Outputs a fixed floating-point number rounded to two decimal places.
+- **Empty Variable:** Outputs an empty string alongside a blank zeroed `LATENT` tensor. Lets you configure width, height, and batch size for empty latent initialization.
+- **Ratio Combobox:** Lets you pick from predefined percentage options (`10%` through `100%`) and outputs the decimal float equivalent. For example, selecting `50%` outputs `0.5`.
+- 
+---
+### Parameters Nodes:
+- **Guide Size/Denoise/Feather/BBox Crop Factor**
+- **Generation Parameters Hub:** Configures and routes checkpoint selection, base steps, refiner steps, CFG, sampler, scheduler, and denoise values. Also exports the checkpoint filename, sampler, and scheduler as plain strings for naming or metadata.
+  <img src="images/Node_Generation Parameters Hub.png" alt="Generation Parameters Hub" width="200">  
+---
 
 
 - **Top Upscale Models Selector (Auto-DL)** 
