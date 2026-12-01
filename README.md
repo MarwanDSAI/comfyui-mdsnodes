@@ -128,9 +128,9 @@ Outputs both the rounded `FLOAT` and a formatted `STRING` (normalizing `-0.0` to
 - **Top Upscale Models Selector (Auto-DL):** Selects top upscale models (e.g., 4x-UltraSharp, 4xRealWebPhoto) and auto-downloads missing files when queued.
 - **LoRA Selector:** Provides three LoRA slots—each with an enable toggle, LoRA dropdown, model strength, and CLIP strength. Bundles the selections into an `RGTHREE_CONTEXT` dictionary, outputting `0.0` strengths when a slot is off.
 - **BBOX & SAM Model Selector:** Lists installed Ultralytics BBOX detector models and SAM models and outputs both model values and base filenames. Designed for wiring into detector providers, SAM loaders, and metadata nodes.
-- **Embedding Selector:** Prepends a formatted `embedding:<name>` or `(embedding:<name>:<weight>)` tag to an input prompt.Passes the original prompt through unchanged when disabled, set to `None`, or given zero weight.
+- **Embedding Selector (Prompt Prefix):** Prepends a formatted `embedding:<name>` or `(embedding:<name>:<weight>)` tag to an input prompt.Passes the original prompt through unchanged when disabled, set to `None`, or given zero weight.
 
-  <img src="images/Node_CLIP Select.png" alt="CLIP Select" width="250"> <img src="images/Node_ControlNet Select.png" alt="ControlNet Select" width="250">  <img src="images/Node_LoRA Selector.png" alt="LoRA Selector" width="250"> <img src="images/Node_Embedding Selector.png" alt="Embedding Selector" width="250">  
+  <img src="images/Node_CLIP Select.png" alt="CLIP Select" width="250"> <img src="images/Node_ControlNet Select.png" alt="ControlNet Select" width="250">  <img src="images/Node_LoRA Selector.png" alt="LoRA Selector" width="250"> <img src="images/Node_Embedding Selector (Prompt Prefix).png" alt="Embedding Selector (Prompt Prefix)" width="250">  
 ---
   
 ## Requirements
