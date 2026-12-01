@@ -7,14 +7,10 @@ A collection of utility, model selection, routing, context, string manipulation,
 
 - **Load Image With Path:** Loads an image from the ComfyUI input directory and outputs its `IMAGE` tensor, inverted alpha `MASK`, and full `FILEPATH` string.
 Supports a `none` option that returns empty placeholder image and mask tensors with a blank path.
-
-  <img src="images/Node_Load Image With Path.png" alt="Load Image With Path" width="250">
-  
-#### Resolution Hub
-Generates a blank `LATENT` batch from preset aspect-ratio dimensions along with scaled `CLIP_WIDTH` and `CLIP_HEIGHT` values.
+- **Resolution Hub:** Generates a blank `LATENT` batch from preset aspect-ratio dimensions along with scaled `CLIP_WIDTH` and `CLIP_HEIGHT` values.
 Aligns scaled CLIP and `batch_size`.
 
-  <img src="images/Node_Resolution Hub.png" alt="Resolution Hub" width="250">
+<img src="images/Node_Load Image With Path.png" alt="Load Image With Path" width="250">  <img src="images/Node_Resolution Hub.png" alt="Resolution Hub" width="250">
 
 ---
 
