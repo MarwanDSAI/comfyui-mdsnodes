@@ -131,29 +131,6 @@ Outputs both the rounded `FLOAT` and a formatted `STRING` (normalizing `-0.0` to
 - **Embedding Selector:** Prepends a formatted `embedding:<name>` or `(embedding:<name>:<weight>)` tag to an input prompt.Passes the original prompt through unchanged when disabled, set to `None`, or given zero weight.
 
 ---
-- **Central parameter hub**
-  Configures and routes checkpoint, steps, refiner steps, CFG, sampler algorithm, scheduler curve, and denoise values across workflows.
-
-  <img src="images/Node_Central parameter hub.png" alt="Central parameter hub" width="250">
-
-- 
-
-
-
-### ****
-
-
-  
-
-
-
-  
-### **Constant & Parameter Nodes:**
-    
-  - **Integer** Fixed integer constant  
-  - **Float (No Dec)** Whole-number float snapped to zero decimal places
-  - **Float (1 Dec)/Float (2 Dec)**: Float value with 1 and 2 decimal places  
-  - **Guide Size / Denoise / Feather Radius/BBox Crop Factor**
   
 ## Requirements
 No extra packages required. Works out-of-the-box with standard ComfyUI dependencies.
