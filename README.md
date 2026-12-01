@@ -80,6 +80,15 @@ Trims the primary string (string_a). If it is empty after trimming, it outputs t
   - **MetaData Check Key & Value**: Checks if a specific key and value pair exists in the metadata string.
 
 ---
+### Detailer Nodes:
+  - **MetaData Extract Detailer Settings**: Parses a metadata string (e.g. 'denoise []; guide_size []; feather []; bbox_crop_factor []') and outputs denoise, guide_size, feather, and bbox_crop_factor.
+  - **Detailer Settings**: Provides reusable detailer parameters (denoise, guide_size, feather, bbox_crop_factor, metadata, Model-specific Setting, +/- Prompt) for FaceDetailer and inpainting workflows.  
+  - **BBox and SAM Model Selector**: Select a BBOX detector model (Ultralytics) and a SAM model from installed model folders, and output both as combo-compatible sockets (for UltralyticsDetectorProvider and SAMLoader) and clean STRING model names.
+
+  <img src="images/Node_Detailer Settings.png" alt="Detailer Settings" width="250">
+  <img src="images/Node_BBox and SAM Model Selector.png" alt="BBox and SAM Model Selector" width="250">  
+
+---
 - **Top Upscale Models Selector (Auto-DL)** 
   Selects top upscale models (e.g., 4x-UltraSharp, 4xRealWebPhoto) and auto-downloads missing files when queued.
 
