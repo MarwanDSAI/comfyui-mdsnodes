@@ -111,23 +111,26 @@ These nodes allow you to dynamically toggle between two inputs (strings, multili
   <img src="images/Node_Generation Parameters Hub.png" alt="Generation Parameters Hub" width="200">  
   
 ---
+### Logic Nodes:
+- **Is Empty:** Checks whether an optional input is disconnected, `None`, a blank string, an empty collection, or a zero-element tensor. Outputs `True` when empty and `False` when data is present.
+- **String Is Found:** Searches an input string for a target word or phrase using case-insensitive matching. Outputs `True` if found and `False` otherwise.
 
+---
+### Math Nodes:
+- **Round:** Rounds an incoming floating-point number to between `0` and `5` decimal places.
+Outputs both the rounded `FLOAT` and a formatted `STRING` (normalizing `-0.0` to `0.0`).
 
-- **Top Upscale Models Selector (Auto-DL)** 
-  Selects top upscale models (e.g., 4x-UltraSharp, 4xRealWebPhoto) and auto-downloads missing files when queued.
+---
+### Model Nodes:
+- **CLIP Select:** Selects a CLIP or text encoder model and outputs it alongside the full filename and filename without extension. Useful for wiring model names into loaders and naming nodes.
+- **ControlNet Select:** Selects a ControlNet model file and outputs it along with the full filename string and base name without extension. Helps connect model selections to ControlNet loaders and text utilities.
+- **Select Diffusion Model:** Selects a diffusion or UNET model filename and routes it to both `CKPT_NAME` and `UNET_NAME` outputs. Helpful for context and routing setups that expect either key.
+- **Top Upscale Models Selector (Auto-DL):** Selects top upscale models (e.g., 4x-UltraSharp, 4xRealWebPhoto) and auto-downloads missing files when queued.
+- **LoRA Selector:** Provides three LoRA slots—each with an enable toggle, LoRA dropdown, model strength, and CLIP strength. Bundles the selections into an `RGTHREE_CONTEXT` dictionary, outputting `0.0` strengths when a slot is off.
+- **BBOX & SAM Model Selector:** Lists installed Ultralytics BBOX detector models and SAM models and outputs both model values and base filenames. Designed for wiring into detector providers, SAM loaders, and metadata nodes.
+- **Embedding Selector:** Prepends a formatted `embedding:<name>` or `(embedding:<name>:<weight>)` tag to an input prompt.Passes the original prompt through unchanged when disabled, set to `None`, or given zero weight.
 
-- **ControlNet Select** 
-  Selects a ControlNet model and outputs its filename as both a standard string and a wildcard/combo connection.
-
-- **Select Diffusion Model** 
-  Selects a UNET/Diffusion model and passes its filename as CKPT_NAME and UNET_NAME (useful for context routing).
-
-- **UNet Name to CKPT Name** 
-  Routes a UNET model filename into nodes expecting CKPT_NAME (such as rgthree context nodes).
-
-- **Ratio Combobox**
-  Dropdown of common percentage presets (10%, 25%, 50%, 100%) converted directly into decimal FLOAT values (e.g., 0.5).
-
+---
 - **Central parameter hub**
   Configures and routes checkpoint, steps, refiner steps, CFG, sampler algorithm, scheduler curve, and denoise values across workflows.
 
