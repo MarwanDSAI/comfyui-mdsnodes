@@ -52,9 +52,11 @@ Performs up to 1 or 8 sequential search and replace operations on a main text st
 
   <img src="images/Node_MarStrReplaceMultiple.png" alt="String Replace (Multiple)" width="250">
 
-  **Text (Multiline) Dual:** Provides two independent multiline text boxes and outputs both strings.
+#### Text (Multiline) Dual:
+Provides two independent multiline text boxes and outputs both strings.
 
-  **String Selector by Key (8 Strings):** Look up a Key and return a value from up to 8 key/value slots.
+#### String Selector by Key (8 Strings/16 Strings):
+Look up a Key and return a value from up to 8 or 16 key/value slots.
   
   <img src="images/Node_MarKeyValueSelector8.png" alt="String Selector by Key (8 Strings)" width="250">
 
