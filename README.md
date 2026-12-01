@@ -138,7 +138,7 @@ These nodes allow you to dynamically toggle between two inputs (integers, single
 
 ## Requirements
 
-Requires `tqdm` (listed in `pyproject.toml` and `requirements.txt`) alongside standard ComfyUI dependencies.
+Requires `tqdm` alongside standard ComfyUI dependencies.
 
 ## Installation
 
