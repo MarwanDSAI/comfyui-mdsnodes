@@ -76,7 +76,8 @@ These nodes allow you to dynamically toggle between two inputs (integers, single
 - **Context LoRA:** Bundles and unpacks three LoRA names and their model/CLIP strengths within an `RGTHREE_CONTEXT` dictionary. Exposes individual output pins alongside the combined `CONTEXT` pipe.
 - **Context Metadata:** Reads the `metadata` string from an `RGTHREE_CONTEXT` bundle, optionally overrides it, and passes `CONTEXT` forward.
 - **Context Ultra:** Merges and routes models, conditioning, latents, images, sampling settings, denoise, prompts (including `TEXT_POS_A` and `TEXT_NEG_A`), masks, ControlNet, and metadata while preserving extra `RGTHREE_CONTEXT` fields.
-  <img src="images/Node_Context LoRA.png" alt="Context LoRA" width="200">  <img src="images/Node_Context Ultra.png" alt="Context Ultra" width="200">  
+  
+  <img src="images/Node_Context LoRA.png" alt="Context LoRA" width="200">  <img src="images/Node_Context Ultra.png" alt="Context Ultra" width="100">  
 
 ---
 
