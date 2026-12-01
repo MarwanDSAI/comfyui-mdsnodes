@@ -133,8 +133,17 @@ Outputs both the rounded `FLOAT` and a formatted `STRING` (normalizing `-0.0` to
   <img src="images/Node_CLIP Select.png" alt="CLIP Select" width="250"> <img src="images/Node_ControlNet Select.png" alt="ControlNet Select" width="250">
   
   <img src="images/Node_LoRA Selector.png" alt="LoRA Selector" width="250"> <img src="images/Node_Embedding Selector (Prompt Prefix).png" alt="Embedding Selector (Prompt Prefix)" width="250">  
+
 ---
-  
+### Debug Nodes:
+- **Show Any/Show Any (One Line):** Accepts any connected input type, displays a formatted text representation on the node, and passes the value through. Serializes collections and tensors cleanly and persists display text across workflow reloads.
+
+---
+### Files Nodes:
+- **Extract Filename From Path:** Splits a full file path string into `filename`, `filename_no_ext`, and parent `directory`. Handles both Windows (`\`) and POSIX (`/`) path separators.
+
+
+---
 ## Requirements
 No extra packages required. Works out-of-the-box with standard ComfyUI dependencies.
 
