@@ -47,8 +47,8 @@ Computes and caches the 10-character Civitai AutoV2 SHA256 hash for a given chec
 Merges two strings with an optional delimiter if both strings are not empty. Handles None or missing inputs as an empty string.    
 #### Convert to String:   
 Converts any incoming data type safely into a standard string.
-
-  **String Replace (Multiple) / String Replace:** Performs up to 1 or 8 sequential search and replace operations on a main text string.
+#### String Replace (Multiple) / String Replace:
+Performs up to 1 or 8 sequential search and replace operations on a main text string.
 
   <img src="images/Node_MarStrReplaceMultiple.png" alt="String Replace (Multiple)" width="250">
 
