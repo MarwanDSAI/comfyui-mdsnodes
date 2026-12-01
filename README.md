@@ -5,8 +5,7 @@ A collection of utility, model selection, routing, context, string manipulation,
 
 ### Image Nodes
 
-#### Load Image With Path
-Loads an image from the ComfyUI input directory and outputs its `IMAGE` tensor, inverted alpha `MASK`, and full `FILEPATH` string.
+- **Load Image With Path:** Loads an image from the ComfyUI input directory and outputs its `IMAGE` tensor, inverted alpha `MASK`, and full `FILEPATH` string.
 Supports a `none` option that returns empty placeholder image and mask tensors with a blank path.
 
   <img src="images/Node_Load Image With Path.png" alt="Load Image With Path" width="250">
