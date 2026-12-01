@@ -100,7 +100,8 @@ These nodes allow you to dynamically toggle between two inputs (strings, multili
 - **Float (0 Decimals)/Float (1 Decimal)/Float (2 Decimals):** Outputs a fixed floating-point number rounded to two decimal places.
 - **Empty Variable:** Outputs an empty string alongside a blank zeroed `LATENT` tensor. Lets you configure width, height, and batch size for empty latent initialization.
 - **Ratio Combobox:** Lets you pick from predefined percentage options (`10%` through `100%`) and outputs the decimal float equivalent. For example, selecting `50%` outputs `0.5`.
-- 
+  <img src="images/Node_Ratio Combobox.png" alt="Ratio Combobox" width="200">
+  
 ---
 ### Parameters Nodes:
 - **Guide Size/Denoise/Feather/BBox Crop Factor**
