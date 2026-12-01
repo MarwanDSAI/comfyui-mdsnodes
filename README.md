@@ -66,13 +66,34 @@ Trims the primary string (string_a). If it is empty after trimming, it outputs t
 
 ---
 ### Detailer Nodes:
-  - **MetaData Extract Detailer Settings**: Parses a metadata string (e.g. 'denoise []; guide_size []; feather []; bbox_crop_factor []') and outputs denoise, guide_size, feather, and bbox_crop_factor.
+  - **MetaData Extract Detailer Settings**: Parses detailer parameters (`denoise`, `guide_size`, `feather`, `bbox_crop_factor`) from a formatted metadata string.
+Falls back to default values if any parameter is missing or unparseable.
   - **Detailer Settings**: Provides reusable detailer parameters (denoise, guide_size, feather, bbox_crop_factor, metadata, Model-specific Setting, +/- Prompt) for FaceDetailer and inpainting workflows.  
   - **BBox and SAM Model Selector**: Select a BBOX detector model (Ultralytics) and a SAM model from installed model folders, and output both as combo-compatible sockets (for UltralyticsDetectorProvider and SAMLoader) and clean STRING model names.
 
   <img src="images/Node_Detailer Settings.png" alt="Detailer Settings" width="250">     <img src="images/Node_BBox and SAM Model Selector.png" alt="BBox and SAM Model Selector" width="250">  
 
 ---
+### Switch Nodes:
+These nodes allow you to dynamically toggle between two inputs (strings, multiline prompts, integers, floats, and model pipelines) using simple boolean switches
+- **Integer Switch**
+- **String Switch**
+- **String Switch (Multiline)**: Routes complex text
+- **Float Switch (2 decimal)**: Switches between two floating-point numbers with high precision and step controls.
+- **Model Switch**
+---
+
+### Routing Nodes:
+- **Set Value**: Stores any incoming value globally under a key name in shared runtime state and passes the value through. Marked as an output node so it executes even when its output wire is left unconnected.
+- **Get Value**: Retrieves a globally stored value set by `Set Value` using its key name. Supports `trigger_order` for execution sequencing and `pass_value` with a `fallback_value` when disabled.
+---
+
+
+
+
+
+
+
 - **Top Upscale Models Selector (Auto-DL)** 
   Selects top upscale models (e.g., 4x-UltraSharp, 4xRealWebPhoto) and auto-downloads missing files when queued.
 
@@ -103,13 +124,7 @@ Trims the primary string (string_a). If it is empty after trimming, it outputs t
   
 
 
-### **Switch Nodes:**
-  These nodes allow you to dynamically toggle between two inputs (strings, multiline prompts, integers, floats, and model pipelines) using simple boolean switches
-  - **Integer Switch**
-  - **String Switch**
-  - **String Switch (Multiline)**: Routes complex text
-  - **Float Switch (2 decimal)**: Switches between two floating-point numbers with high precision and step controls.
-  - **Model Switch**
+
   
 ### **Constant & Parameter Nodes:**
     
