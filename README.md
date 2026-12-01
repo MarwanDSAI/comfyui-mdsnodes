@@ -81,13 +81,13 @@ These nodes allow you to dynamically toggle between two inputs (strings, multili
 - **String Switch (Multiline)**: Routes complex text
 - **Float Switch (2 decimal)**: Switches between two floating-point numbers with high precision and step controls.
 - **Model Switch**
+  
 ---
-
 ### Routing Nodes:
 - **Set Value**: Stores any incoming value globally under a key name in shared runtime state and passes the value through. Marked as an output node so it executes even when its output wire is left unconnected.
 - **Get Value**: Retrieves a globally stored value set by `Set Value` using its key name. Supports `trigger_order` for execution sequencing and `pass_value` with a `fallback_value` when disabled.
----
 
+---
 ### Context Nodes:
 - **Context LoRA**: Merges and unpacks three LoRA names and their model/CLIP strengths within an `RGTHREE_CONTEXT` dictionary.Exposes individual output pins alongside the combined `CONTEXT` pipe.
 - **Context Metadata**: Reads the `metadata` string from an `RGTHREE_CONTEXT` bundle
@@ -100,13 +100,16 @@ These nodes allow you to dynamically toggle between two inputs (strings, multili
 - **Float (0 Decimals)/Float (1 Decimal)/Float (2 Decimals):** Outputs a fixed floating-point number rounded to two decimal places.
 - **Empty Variable:** Outputs an empty string alongside a blank zeroed `LATENT` tensor. Lets you configure width, height, and batch size for empty latent initialization.
 - **Ratio Combobox:** Lets you pick from predefined percentage options (`10%` through `100%`) and outputs the decimal float equivalent. For example, selecting `50%` outputs `0.5`.
+
   <img src="images/Node_Ratio Combobox.png" alt="Ratio Combobox" width="200">
   
 ---
 ### Parameters Nodes:
 - **Guide Size/Denoise/Feather/BBox Crop Factor**
 - **Generation Parameters Hub:** Configures and routes checkpoint selection, base steps, refiner steps, CFG, sampler, scheduler, and denoise values. Also exports the checkpoint filename, sampler, and scheduler as plain strings for naming or metadata.
+
   <img src="images/Node_Generation Parameters Hub.png" alt="Generation Parameters Hub" width="200">  
+  
 ---
 
 
