@@ -129,7 +129,9 @@ Outputs both the rounded `FLOAT` and a formatted `STRING` (normalizing `-0.0` to
 
 ---
 ## Requirements
+
 No extra packages required. Works out-of-the-box with standard ComfyUI dependencies.
 
 ## Installation
+
 Install via ComfyUI Node Manager: Search `ComfyUI-MDSNodes` in ComfyUI Node Manager and click the Install button.
