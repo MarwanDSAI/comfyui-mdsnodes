@@ -95,7 +95,7 @@ These nodes allow you to dynamically toggle between two inputs (strings, multili
   <img src="images/Node_Context LoRA.png" alt="Context LoRA" width="200">  <img src="images/Node_Context Ultra.png" alt="Context Ultra" width="100">  
 
 ---
-### Context Nodes:
+### Constants Nodes:
 - **Integer**
 - **Float (0 Decimals)/Float (1 Decimal)/Float (2 Decimals):** Outputs a fixed floating-point number rounded to two decimal places.
 - **Empty Variable:** Outputs an empty string alongside a blank zeroed `LATENT` tensor. Lets you configure width, height, and batch size for empty latent initialization.
