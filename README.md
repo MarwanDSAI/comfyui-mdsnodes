@@ -28,17 +28,34 @@ Appends a cached 10-character Civitai AutoV2 model hash to the output metadata s
 
   <img src="images/Node_LoadCheckpointHubPro.png" alt="Load Checkpoint Hub Pro" width="250">
 
-#### Load Model Hub Pro
+#### Load Model Hub Pro:
 One loader to rule them all. Unifies checkpoint and diffusion/UNET loading under a single model selector with `BaseModel` and `Anime` metadata tags.
 Accepts optional `clip`, `vae`, `add_positive`, and `add_negative` inputs and outputs an `RGTHREE_CONTEXT` bundle.
 
   <img src="images/Node_Load Model Hub Pro.png" alt="Load Model Hub Pro" width="250">
 
-#### Unload All Models
+#### Unload All Models:
 Passes any input through while optionally unpatching LoRAs from `MODEL` and `CLIP` and unloading models from VRAM.
 
-#### Model Short Hash Extractor
+#### Model Short Hash Extractor:
 Computes and caches the 10-character Civitai AutoV2 SHA256 hash for a given checkpoint or diffusion model filename.
+
+---
+### Text Conversion & Key-Value Lookup Nodes:
+  
+  **Merge Two Strings**: Merges two strings with an optional delimiter if both strings are not empty. Handles None or missing inputs as an empty string.
+  
+  **Convert to String**: Converts any incoming data type safely into a standard string.
+
+  **String Replace (Multiple) / String Replace:** Performs up to 1 or 8 sequential search and replace operations on a main text string.
+
+  <img src="images/Node_MarStrReplaceMultiple.png" alt="String Replace (Multiple)" width="250">
+
+  **Text (Multiline) Dual:** Provides two independent multiline text boxes and outputs both strings.
+
+  **String Selector by Key (8 Strings):** Look up a Key and return a value from up to 8 key/value slots.
+  
+  <img src="images/Node_MarKeyValueSelector8.png" alt="String Selector by Key (8 Strings)" width="250">
 
 ---
 - **Top Upscale Models Selector (Auto-DL)** 
@@ -63,21 +80,7 @@ Computes and caches the 10-character Civitai AutoV2 SHA256 hash for a given chec
 
 - 
 
-### **Text Conversion & Key-Value Lookup Nodes:**
-  
-  **Merge Two Strings**: Merges two strings with an optional delimiter if both strings are not empty. Handles None or missing inputs as an empty string.
-  
-  **Convert to String**: Converts any incoming data type safely into a standard string.
 
-  **String Replace (Multiple) / String Replace:** Performs up to 1 or 8 sequential search and replace operations on a main text string.
-
-  <img src="images/Node_MarStrReplaceMultiple.png" alt="String Replace (Multiple)" width="250">
-
-  **Text (Multiline) Dual:** Provides two independent multiline text boxes and outputs both strings.
-
-  **String Selector by Key (8 Strings):** Look up a Key and return a value from up to 8 key/value slots.
-  
-  <img src="images/Node_MarKeyValueSelector8.png" alt="String Selector by Key (8 Strings)" width="250">
 
 ### **MetaData Nodes:**
 
