@@ -22,7 +22,6 @@ Aligns scaled CLIP and `batch_size`.
 ### Loaders Nodes
 
 #### Load Checkpoint Hub Pro / Load Diffusion Model Hub Pro
-
 Loads a checkpoint (`MODEL`, `CLIP`, `VAE`) or diffusion or UNET model (`MODEL`) and routes sampling parameters, prompts, and `metadata` in one node.
 Appends a cached 10-character Civitai AutoV2 model hash to the output metadata string.
 
@@ -45,8 +44,10 @@ Computes and caches the 10-character Civitai AutoV2 SHA256 hash for a given chec
 
 #### Merge Two Strings: 
 Merges two strings with an optional delimiter if both strings are not empty. Handles None or missing inputs as an empty string.    
+
 #### Convert to String:   
 Converts any incoming data type safely into a standard string.
+
 #### String Replace (Multiple) / String Replace:
 Performs up to 1 or 8 sequential search and replace operations on a main text string.
 
@@ -60,6 +61,14 @@ Look up a Key and return a value from up to 8 or 16 key/value slots.
   
   <img src="images/Node_MarKeyValueSelector8.png" alt="String Selector by Key (8 Strings)" width="250">
 
+#### String Search (Value Output):
+Searches an input string for a specific word. Outputs the specified value if found; otherwise, outputs an empty string.
+
+  <img src="images/Node_String Search (Value Output).png" alt="String Search (Value Output)" width="250">
+
+#### String Trim Fallback:
+Trims the primary string (string_a). If it is empty after trimming, it outputs the trimmed fallback string (fallback_b). Otherwise, it outputs the trimmed primary string.
+  
 ---
 - **Top Upscale Models Selector (Auto-DL)** 
   Selects top upscale models (e.g., 4x-UltraSharp, 4xRealWebPhoto) and auto-downloads missing files when queued.
