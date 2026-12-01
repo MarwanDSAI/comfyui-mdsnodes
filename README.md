@@ -93,7 +93,7 @@ These nodes allow you to dynamically toggle between two inputs (strings, multili
 Exposes individual output pins alongside the combined `CONTEXT` pipe.
 - **Context Metadata**: Reads the `metadata` string from an `RGTHREE_CONTEXT` bundle
 - **Context Ultra**: Merges and routes models, conditioning, latents, images, sampling settings, denoise, prompts, masks, ControlNet, and metadata. Preserves existing `RGTHREE_CONTEXT` fields while overriding any values provided on connected inputs.
-  <img src="images/Node_Context LoRA.png" alt="Context LoRA" width="250">  <img src="images/Node_Context Ultra.png" alt="Context Ultra" width="250">  
+  <img src="images/Node_Context LoRA.png" alt="Context LoRA" width="200">  <img src="images/Node_Context Ultra.png" alt="Context Ultra" width="100">  
 
 ---
 
