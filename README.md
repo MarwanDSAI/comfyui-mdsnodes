@@ -70,6 +70,16 @@ Searches an input string for a specific word. Outputs the specified value if fou
 Trims the primary string (string_a). If it is empty after trimming, it outputs the trimmed fallback string (fallback_b). Otherwise, it outputs the trimmed primary string.
   
 ---
+### MetaData Nodes:
+  Metadata is a string formatted to hold multiple keys and values with structure as follows: Key1 [Value1]; Key2 [Value2]; Key3 [Value3];...
+  - **MetaData Append**: Appends a key and value to metadata  
+  - **MetaData Remove**: Removes a key from MetaData  
+  - **MetaData Extract**: Extracts a value from appended metadata based on a specific key  
+  - **MetaData Convert to EXTRA_METADATA**: Converts the current metadata structure into a mapping/dict for EXTRA_METADATA
+  - **MetaData Append (Switch)**: Appends MetaData; chosen the value based on a toggle switch. Skips appending if the value is empty  
+  - **MetaData Check Key & Value**: Checks if a specific key and value pair exists in the metadata string.
+
+---
 - **Top Upscale Models Selector (Auto-DL)** 
   Selects top upscale models (e.g., 4x-UltraSharp, 4xRealWebPhoto) and auto-downloads missing files when queued.
 
@@ -94,16 +104,11 @@ Trims the primary string (string_a). If it is empty after trimming, it outputs t
 
 
 
-### **MetaData Nodes:**
+### ****
 
-  Metadata is a string formatted to hold multiple keys and values with structure as follows: Key1 [Value1]; Key2 [Value2]; Key3 [Value3];...
+
   
-  - **MetaData Append**: Appends a key and value to metadata  
-  - **MetaData Remove**: Removes a key from MetaData  
-  - **MetaData Extract**: Extracts a value from appended metadata based on a specific key  
-  - **MetaData Convert to EXTRA_METADATA**: Converts the current metadata structure into a mapping/dict for EXTRA_METADATA
-  - **MetaData Append (Switch)**: Appends MetaData; chosen the value based on a toggle switch. Skips appending if the value is empty  
-  - **MetaData Check Key & Value**: Checks if a specific key and value pair exists in the metadata string.
+
 
 ### **Switch Nodes:**
   These nodes allow you to dynamically toggle between two inputs (strings, multiline prompts, integers, floats, and model pipelines) using simple boolean switches
